@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Secrets
+.env
+
+# Generated data (fake patients and documents get regenerated, not committed)
+data/synthetic/
+
+# Tools
+.ruff_cache/
+.pytest_cache/
