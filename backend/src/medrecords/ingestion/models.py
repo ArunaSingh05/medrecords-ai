@@ -1,5 +1,6 @@
 from datetime import date
 from enum import StrEnum
+from pathlib import Path
 
 from pydantic import BaseModel, Field
 
@@ -7,10 +8,20 @@ from pydantic import BaseModel, Field
 class ReadMethod(StrEnum):
     PDF = "pdf"
     OCR = "ocr"
+    MIXED = "mixed"  # text layer plus OCR of pictures on the page
 
 
 class DocType(StrEnum):
     LAB_REPORT = "lab_report"
+    PRESCRIPTION = "prescription"
+    UNKNOWN = "unknown"
+
+
+class StoredFile(BaseModel):
+    document_id: str = Field(description="SHA-256 of the file bytes")
+    original_name: str
+    path: Path
+    size_bytes: int = Field(ge=0)
 
 
 class PageText(BaseModel):
@@ -53,3 +64,11 @@ class Medication(BaseModel):
     )
     prescribed_on: date | None = Field(default=None, description="Date on the prescription")
     source: SourceRef
+
+
+class IngestionResult(BaseModel):
+    file: StoredFile
+    doc_type: DocType
+    pages: list[PageText]
+    lab_results: list[LabResult] = []
+    medications: list[Medication] = []

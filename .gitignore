@@ -9,6 +9,9 @@ __pycache__/
 # Generated data (fake patients and documents get regenerated, not committed)
 data/synthetic/
 
+# Ingested files and the SQLite database: patient data, never committed
+data/store/
+
 # Tools
 .ruff_cache/
 .pytest_cache/
