@@ -20,12 +20,15 @@ def test_single_page_report_uses_text_layer(fixtures_dir):
     assert "Troponin I" in pages[0].text
 
 
+# Reading the multi-page report also reads page 3, which is a picture and needs OCR.
+@needs_tesseract
 def test_multipage_report_pages_are_numbered(fixtures_dir):
     pages = extract_pages(fixtures_dir / "lab_report_02_multipage.pdf")
 
     assert [p.page for p in pages] == [1, 2, 3]
 
 
+@needs_tesseract
 def test_digital_pages_use_text_layer(fixtures_dir):
     pages = extract_pages(fixtures_dir / "lab_report_02_multipage.pdf")
 
