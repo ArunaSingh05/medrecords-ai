@@ -13,39 +13,81 @@
   --animate-highlight: highlight 1.2s ease both;
 
   @keyframes fade-up {
-    from { opacity: 0; transform: translateY(8px); }
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
   @keyframes fade-in {
-    from { opacity: 0; }
+    from {
+      opacity: 0;
+    }
   }
   @keyframes draw {
-    from { stroke-dasharray: 1; stroke-dashoffset: 1; }
-    to { stroke-dasharray: 1; stroke-dashoffset: 0; }
+    from {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+    }
   }
   @keyframes shimmer {
-    to { background-position: -200% 0; }
+    to {
+      background-position: -200% 0;
+    }
   }
   @keyframes progress {
-    from { width: 20%; }
-    to { width: 85%; }
+    from {
+      width: 20%;
+    }
+    to {
+      width: 85%;
+    }
   }
   @keyframes highlight {
-    from { background-color: transparent; box-shadow: 0 0 0 0 rgb(251 191 36 / 0.6); }
-    50% { box-shadow: 0 0 0 6px rgb(251 191 36 / 0); }
+    from {
+      background-color: transparent;
+      box-shadow: 0 0 0 0 rgb(251 191 36 / 0.6);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgb(251 191 36 / 0);
+    }
   }
 }
 
-html { color-scheme: light; }
-html.dark { color-scheme: dark; }
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
 
 /* View Transitions: soft cross-fade + lift for the main content area. */
-::view-transition-old(main) { animation: 160ms ease both vt-out; }
-::view-transition-new(main) { animation: 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-in; }
-@keyframes vt-out { to { opacity: 0; } }
-@keyframes vt-in { from { opacity: 0; transform: translateY(6px); } }
+::view-transition-old(main) {
+  animation: 160ms ease both vt-out;
+}
+::view-transition-new(main) {
+  animation: 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both vt-in;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after, ::view-transition-group(*) {
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*) {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;

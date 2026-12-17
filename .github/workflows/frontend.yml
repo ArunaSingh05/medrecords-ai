@@ -12,9 +12,19 @@ on:
       - "frontend/**"
       - ".github/workflows/frontend.yml"
 
+# Read-only token: this job never writes to the repo.
+permissions:
+  contents: read
+
+# A new push to the same branch/PR cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     defaults:
       run:
         working-directory: frontend
@@ -31,6 +41,12 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Audit dependencies
+        run: npm audit --audit-level=high
+
+      - name: Check formatting
+        run: npm run format:check
 
       - name: Lint
         run: npm run lint

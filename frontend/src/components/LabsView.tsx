@@ -14,7 +14,11 @@ export function LabsView({ member, onOpen }: { member: Member; onOpen: (s: Sourc
     return (
       <>
         <PageHeader title="Lab trends" />
-        <Empty icon={FlaskConical} title="No lab results yet" sub={`Upload a lab report for ${member.name.split(' ')[0]} and values will appear here automatically.`} />
+        <Empty
+          icon={FlaskConical}
+          title="No lab results yet"
+          sub={`Upload a lab report for ${member.name.split(' ')[0]} and values will appear here automatically.`}
+        />
       </>
     )
 
@@ -24,7 +28,10 @@ export function LabsView({ member, onOpen }: { member: Member; onOpen: (s: Sourc
 
   return (
     <>
-      <PageHeader title="Lab trends" sub={`${mine.length} tests across ${new Set(mine.flatMap((l) => l.points.map((p) => p.docId))).size} reports, normalised to LOINC codes`} />
+      <PageHeader
+        title="Lab trends"
+        sub={`${mine.length} tests across ${new Set(mine.flatMap((l) => l.points.map((p) => p.docId))).size} reports, normalised to LOINC codes`}
+      />
 
       <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
         {/* test picker: horizontal scroll on mobile, list on desktop */}
@@ -101,14 +108,22 @@ export function LabsView({ member, onOpen }: { member: Member; onOpen: (s: Sourc
                 <tbody className="divide-y divide-stone-100 dark:divide-stone-800">
                   {[...series.points].reverse().map((p) => (
                     <tr key={p.date} className="transition hover:bg-stone-50 dark:hover:bg-stone-800/40">
-                      <td className="whitespace-nowrap px-5 py-3 text-stone-700 dark:text-stone-300">{fmtDate(p.date)}</td>
+                      <td className="whitespace-nowrap px-5 py-3 text-stone-700 dark:text-stone-300">
+                        {fmtDate(p.date)}
+                      </td>
                       <td className="px-5 py-3 text-right font-medium tabular-nums text-stone-900 dark:text-stone-100">
                         {p.value} <span className="font-normal text-stone-400">{series.unit}</span>
                       </td>
-                      <td className="px-5 py-3"><StatusBadge s={status(p.value, series.range)} /></td>
+                      <td className="px-5 py-3">
+                        <StatusBadge s={status(p.value, series.range)} />
+                      </td>
                       <td className="whitespace-nowrap px-5 py-3">
                         <SourceChip
-                          src={{ docId: p.docId, page: p.page, quote: `${series.test}   ${p.value}   ${series.unit}   ${series.range[0]} - ${series.range[1]}` }}
+                          src={{
+                            docId: p.docId,
+                            page: p.page,
+                            quote: `${series.test}   ${p.value}   ${series.unit}   ${series.range[0]} - ${series.range[1]}`,
+                          }}
                           onOpen={onOpen}
                           label={`${docById(p.docId).source.split(' ')[0]} · p.${p.page}`}
                         />

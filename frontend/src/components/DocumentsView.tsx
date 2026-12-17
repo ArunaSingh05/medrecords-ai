@@ -1,4 +1,14 @@
-import { Check, FileHeart, FileText, FlaskConical, Hospital, Loader2, ScanLine, Search, UploadCloud } from 'lucide-react'
+import {
+  Check,
+  FileHeart,
+  FileText,
+  FlaskConical,
+  Hospital,
+  Loader2,
+  ScanLine,
+  Search,
+  UploadCloud,
+} from 'lucide-react'
 import { useState } from 'react'
 import { docs, fmtDate, type DocType, type Member, type Source } from './data'
 import { Card, Empty, PageHeader } from './ui'
@@ -23,11 +33,17 @@ function Pipeline({ at }: { at: number }) {
             <div className="h-1.5 overflow-hidden rounded-full bg-stone-200 dark:bg-stone-800">
               <div
                 className={`h-full rounded-full ${
-                  state === 'done' ? 'w-full bg-teal-600' : state === 'now' ? 'w-1/2 animate-progress bg-teal-500' : 'w-0'
+                  state === 'done'
+                    ? 'w-full bg-teal-600'
+                    : state === 'now'
+                      ? 'w-1/2 animate-progress bg-teal-500'
+                      : 'w-0'
                 }`}
               />
             </div>
-            <p className={`mt-1.5 flex items-center gap-1 truncate text-[11px] ${state === 'todo' ? 'text-stone-400' : 'text-stone-700 dark:text-stone-300'}`}>
+            <p
+              className={`mt-1.5 flex items-center gap-1 truncate text-[11px] ${state === 'todo' ? 'text-stone-400' : 'text-stone-700 dark:text-stone-300'}`}
+            >
               {state === 'done' && <Check className="size-3 shrink-0 text-teal-600" />}
               {state === 'now' && <Loader2 className="size-3 shrink-0 animate-spin text-teal-600" />}
               <span className="truncate">{s}</span>
@@ -73,11 +89,17 @@ export function DocumentsView({ member, onOpen }: { member: Member; onOpen: (s: 
         }`}
       >
         <input type="file" accept=".pdf,image/*" multiple className="sr-only" onChange={(e) => (e.target.value = '')} />
-        <span className={`mb-3 grid size-12 place-items-center rounded-2xl bg-teal-600 text-white shadow-lg shadow-teal-600/25 transition ${drag ? '-translate-y-1' : 'group-hover:-translate-y-0.5'}`}>
+        <span
+          className={`mb-3 grid size-12 place-items-center rounded-2xl bg-teal-600 text-white shadow-lg shadow-teal-600/25 transition ${drag ? '-translate-y-1' : 'group-hover:-translate-y-0.5'}`}
+        >
           <UploadCloud className="size-6" />
         </span>
-        <p className="font-medium text-stone-800 dark:text-stone-200">{drag ? 'Drop to add' : 'Drop reports here or browse'}</p>
-        <p className="mt-1 text-sm text-stone-500">PDFs, photos or scans · lab reports, prescriptions, discharge summaries</p>
+        <p className="font-medium text-stone-800 dark:text-stone-200">
+          {drag ? 'Drop to add' : 'Drop reports here or browse'}
+        </p>
+        <p className="mt-1 text-sm text-stone-500">
+          PDFs, photos or scans · lab reports, prescriptions, discharge summaries
+        </p>
       </label>
 
       {processing.map((d) => (
@@ -88,7 +110,9 @@ export function DocumentsView({ member, onOpen }: { member: Member; onOpen: (s: 
             </span>
             <div className="min-w-0 flex-1">
               <p className="truncate font-medium text-stone-900 dark:text-stone-100">{d.title}</p>
-              <p className="text-sm text-stone-500">{d.source} · {d.pages} pages · scanned, using OCR</p>
+              <p className="text-sm text-stone-500">
+                {d.source} · {d.pages} pages · scanned, using OCR
+              </p>
             </div>
           </div>
           <Pipeline at={2} />
@@ -102,7 +126,9 @@ export function DocumentsView({ member, onOpen }: { member: Member; onOpen: (s: 
               key={t}
               onClick={() => setFilter(t)}
               className={`shrink-0 rounded-full px-3.5 py-1.5 text-sm font-medium transition ${
-                filter === t ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
+                filter === t
+                  ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900'
+                  : 'bg-stone-100 text-stone-600 hover:bg-stone-200 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700'
               }`}
             >
               {t}
@@ -141,8 +167,12 @@ export function DocumentsView({ member, onOpen }: { member: Member; onOpen: (s: 
                   <span className="mt-2 flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
                     <span>{fmtDate(d.date)}</span>
                     <span aria-hidden>·</span>
-                    <span>{d.pages} {d.pages === 1 ? 'page' : 'pages'}</span>
-                    <span className="rounded-md bg-stone-100 px-1.5 py-0.5 font-medium uppercase tracking-wide text-[10px] dark:bg-stone-800">{d.method === 'ocr' ? 'OCR' : 'PDF'}</span>
+                    <span>
+                      {d.pages} {d.pages === 1 ? 'page' : 'pages'}
+                    </span>
+                    <span className="rounded-md bg-stone-100 px-1.5 py-0.5 font-medium uppercase tracking-wide text-[10px] dark:bg-stone-800">
+                      {d.method === 'ocr' ? 'OCR' : 'PDF'}
+                    </span>
                   </span>
                 </span>
               </button>

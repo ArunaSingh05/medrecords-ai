@@ -4,7 +4,10 @@ import type { Member, Source } from './data'
 
 export function Avatar({ m, size = 'md', ring }: { m: Member; size?: 'sm' | 'md' | 'lg'; ring?: boolean }) {
   const s = { sm: 'size-7 text-[11px]', md: 'size-9 text-xs', lg: 'size-12 text-base' }[size]
-  const initials = m.name.split(' ').map((p) => p[0]).join('')
+  const initials = m.name
+    .split(' ')
+    .map((p) => p[0])
+    .join('')
   return (
     <span
       className={`${s} ${m.tint} inline-grid shrink-0 place-items-center rounded-full font-semibold text-white ${
@@ -28,8 +31,16 @@ export function Card({ children, className = '' }: { children: ReactNode; classN
 }
 
 const statusStyle = {
-  ok: { label: 'In range', icon: Check, cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300' },
-  high: { label: 'Above range', icon: ArrowUp, cls: 'bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300' },
+  ok: {
+    label: 'In range',
+    icon: Check,
+    cls: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
+  },
+  high: {
+    label: 'Above range',
+    icon: ArrowUp,
+    cls: 'bg-amber-50 text-amber-800 dark:bg-amber-500/10 dark:text-amber-300',
+  },
   low: { label: 'Below range', icon: ArrowDown, cls: 'bg-sky-50 text-sky-800 dark:bg-sky-500/10 dark:text-sky-300' },
 }
 
@@ -61,7 +72,9 @@ export function PageHeader({ title, sub, action }: { title: string; sub?: string
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-[28px] dark:text-stone-50">{title}</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-stone-900 sm:text-[28px] dark:text-stone-50">
+          {title}
+        </h1>
         {sub && <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{sub}</p>}
       </div>
       {action}
@@ -81,7 +94,15 @@ export function Empty({ icon: Icon, title, sub }: { icon: typeof FileText; title
   )
 }
 
-export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: string }[]; onChange: (v: T) => void }) {
+export function Segmented<T extends string>({
+  value,
+  options,
+  onChange,
+}: {
+  value: T
+  options: { value: T; label: string }[]
+  onChange: (v: T) => void
+}) {
   return (
     <div className="inline-flex rounded-xl bg-stone-100 p-1 dark:bg-stone-800" role="tablist">
       {options.map((o) => (

@@ -13,7 +13,11 @@ const slots = [
 function Schedule({ freq }: { freq: string }) {
   const parts = freq.split('-')
   if (parts.length !== 3)
-    return <span className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">{freq === 'SOS' ? 'Only when needed (SOS)' : freq}</span>
+    return (
+      <span className="rounded-lg bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+        {freq === 'SOS' ? 'Only when needed (SOS)' : freq}
+      </span>
+    )
   return (
     <div className="flex gap-1.5" aria-label={`Schedule ${freq}`}>
       {slots.map(({ icon: Icon, label }, i) => {
@@ -23,7 +27,9 @@ function Schedule({ freq }: { freq: string }) {
             key={label}
             title={`${label}: ${parts[i]}`}
             className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium ${
-              on ? 'bg-teal-50 text-teal-800 dark:bg-teal-500/15 dark:text-teal-200' : 'bg-stone-50 text-stone-300 dark:bg-stone-800/50 dark:text-stone-600'
+              on
+                ? 'bg-teal-50 text-teal-800 dark:bg-teal-500/15 dark:text-teal-200'
+                : 'bg-stone-50 text-stone-300 dark:bg-stone-800/50 dark:text-stone-600'
             }`}
           >
             <Icon className="size-3.5" />
@@ -57,13 +63,22 @@ export function MedicationsView({ member, onOpen }: { member: Member; onOpen: (s
         }
       />
       {list.length === 0 ? (
-        <Empty icon={Pill} title={`No ${tab} medicines`} sub="Medicines are pulled from prescriptions and discharge summaries you upload." />
+        <Empty
+          icon={Pill}
+          title={`No ${tab} medicines`}
+          sub="Medicines are pulled from prescriptions and discharge summaries you upload."
+        />
       ) : (
         <div key={tab} className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {list.map((m) => (
-            <Card key={m.name} className="flex animate-fade-up flex-col p-5 transition hover:-translate-y-0.5 hover:shadow-md">
+            <Card
+              key={m.name}
+              className="flex animate-fade-up flex-col p-5 transition hover:-translate-y-0.5 hover:shadow-md"
+            >
               <div className="flex items-start gap-3">
-                <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${m.active ? 'bg-teal-600 text-white' : 'bg-stone-100 text-stone-400 dark:bg-stone-800'}`}>
+                <span
+                  className={`grid size-10 shrink-0 place-items-center rounded-xl ${m.active ? 'bg-teal-600 text-white' : 'bg-stone-100 text-stone-400 dark:bg-stone-800'}`}
+                >
                   <Pill className="size-5" />
                 </span>
                 <div className="min-w-0">
@@ -77,8 +92,18 @@ export function MedicationsView({ member, onOpen }: { member: Member; onOpen: (s
                 <Schedule freq={m.frequency} />
               </div>
               <dl className="mt-4 grid grid-cols-2 gap-y-2 text-sm">
-                {m.timing && (<><dt className="text-stone-400">Timing</dt><dd className="text-stone-700 dark:text-stone-300">{m.timing}</dd></>)}
-                {m.duration && (<><dt className="text-stone-400">Duration</dt><dd className="text-stone-700 dark:text-stone-300">{m.duration}</dd></>)}
+                {m.timing && (
+                  <>
+                    <dt className="text-stone-400">Timing</dt>
+                    <dd className="text-stone-700 dark:text-stone-300">{m.timing}</dd>
+                  </>
+                )}
+                {m.duration && (
+                  <>
+                    <dt className="text-stone-400">Duration</dt>
+                    <dd className="text-stone-700 dark:text-stone-300">{m.duration}</dd>
+                  </>
+                )}
                 <dt className="text-stone-400">Prescribed</dt>
                 <dd className="text-stone-700 dark:text-stone-300">{fmtDate(m.prescribedOn)}</dd>
               </dl>

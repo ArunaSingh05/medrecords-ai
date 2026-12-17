@@ -11,9 +11,19 @@ on:
       - "backend/**"
       - ".github/workflows/backend.yml"
 
+# Read-only token: this job never writes to the repo.
+permissions:
+  contents: read
+
+# A new push to the same branch/PR cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: backend

@@ -1,4 +1,17 @@
-import { Bell, FileText, FlaskConical, HeartPulse, LayoutGrid, Lock, MessageSquareText, Moon, Pill, Plus, Search, Sun } from 'lucide-react'
+import {
+  Bell,
+  FileText,
+  FlaskConical,
+  HeartPulse,
+  LayoutGrid,
+  Lock,
+  MessageSquareText,
+  Moon,
+  Pill,
+  Plus,
+  Search,
+  Sun,
+} from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { Navigate, NavLink, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router'
 import { ChatView } from './ChatView'
@@ -46,7 +59,8 @@ export function AppShell() {
 
   const member = members.find((m) => m.id === memberId)
   // Unknown member, or /family/me (the signed-in person only lives at /me).
-  if (!member || (member.id === 'me' && location.pathname.startsWith('/family/'))) return <Navigate to="/me/overview" replace />
+  if (!member || (member.id === 'me' && location.pathname.startsWith('/family/')))
+    return <Navigate to="/me/overview" replace />
 
   const view = (rest.split('/')[0] || 'overview') as View
   const base = memberPath(member.id)
@@ -64,7 +78,11 @@ export function AppShell() {
     )
 
   const ThemeBtn = (
-    <button onClick={() => setDark(!dark)} className="rounded-xl p-2 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 dark:hover:bg-stone-800 dark:hover:text-stone-100" aria-label="Toggle dark mode">
+    <button
+      onClick={() => setDark(!dark)}
+      className="rounded-xl p-2 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+      aria-label="Toggle dark mode"
+    >
       {dark ? <Sun className="size-[18px]" /> : <Moon className="size-[18px]" />}
     </button>
   )
@@ -117,13 +135,17 @@ export function AppShell() {
               key={m.id}
               onClick={() => pickMember(m.id)}
               className={`flex w-full items-center gap-3 rounded-xl px-2 py-1.5 text-left transition ${
-                m.id === memberId ? 'bg-teal-50 ring-1 ring-teal-200 dark:bg-teal-500/10 dark:ring-teal-800' : 'hover:bg-stone-100 dark:hover:bg-stone-800'
+                m.id === memberId
+                  ? 'bg-teal-50 ring-1 ring-teal-200 dark:bg-teal-500/10 dark:ring-teal-800'
+                  : 'hover:bg-stone-100 dark:hover:bg-stone-800'
               }`}
             >
               <Avatar m={m} size="sm" />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-medium text-stone-800 dark:text-stone-200">{m.name}</span>
-                <span className="block text-xs text-stone-500">{m.relation} · {m.age}</span>
+                <span className="block text-xs text-stone-500">
+                  {m.relation} · {m.age}
+                </span>
               </span>
             </button>
           ))}
@@ -152,18 +174,29 @@ export function AppShell() {
           <button className="hidden h-10 max-w-md flex-1 items-center gap-2 rounded-xl border border-stone-200 bg-stone-50 px-3 text-sm text-stone-400 transition hover:border-stone-300 sm:flex dark:border-stone-800 dark:bg-stone-900">
             <Search className="size-4" />
             Search reports, tests, medicines…
-            <kbd className="ml-auto rounded-md border border-stone-200 bg-white px-1.5 font-sans text-[11px] text-stone-500 dark:border-stone-700 dark:bg-stone-800">Ctrl K</kbd>
+            <kbd className="ml-auto rounded-md border border-stone-200 bg-white px-1.5 font-sans text-[11px] text-stone-500 dark:border-stone-700 dark:bg-stone-800">
+              Ctrl K
+            </kbd>
           </button>
           <div className="ml-auto flex items-center gap-1">
             {/* mobile member switcher */}
             <div className="mr-1 flex gap-1.5 lg:hidden">
               {members.map((m) => (
-                <button key={m.id} onClick={() => pickMember(m.id)} aria-label={`Show ${m.name}`} aria-pressed={m.id === memberId} className={`rounded-full transition ${m.id === memberId ? 'ring-2 ring-teal-500 ring-offset-1 ring-offset-white dark:ring-offset-stone-900' : 'opacity-60'}`}>
+                <button
+                  key={m.id}
+                  onClick={() => pickMember(m.id)}
+                  aria-label={`Show ${m.name}`}
+                  aria-pressed={m.id === memberId}
+                  className={`rounded-full transition ${m.id === memberId ? 'ring-2 ring-teal-500 ring-offset-1 ring-offset-white dark:ring-offset-stone-900' : 'opacity-60'}`}
+                >
                   <Avatar m={m} size="sm" ring />
                 </button>
               ))}
             </div>
-            <button className="relative rounded-xl p-2 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 dark:hover:bg-stone-800 dark:hover:text-stone-100" aria-label="Notifications">
+            <button
+              className="relative rounded-xl p-2 text-stone-500 transition hover:bg-stone-100 hover:text-stone-800 dark:hover:bg-stone-800 dark:hover:text-stone-100"
+              aria-label="Notifications"
+            >
               <Bell className="size-[18px]" />
               <span className="absolute top-2 right-2 size-2 rounded-full bg-amber-500 ring-2 ring-white dark:ring-stone-900" />
             </button>
@@ -172,18 +205,21 @@ export function AppShell() {
         </header>
 
         <main className="min-h-0 flex-1 overflow-y-auto [view-transition-name:main]">
-          {view === 'ask' ? (
-            page
-          ) : (
-            <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{page}</div>
-          )}
+          {view === 'ask' ? page : <div className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{page}</div>}
         </main>
 
         {/* mobile bottom nav */}
         <nav className="grid shrink-0 grid-cols-5 border-t border-stone-200 bg-white/90 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden dark:border-stone-800 dark:bg-stone-900/90">
           {nav.map(({ id, label, icon: Icon }) => (
-            <NavLink key={id} to={`${base}/${id}`} viewTransition className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium transition ${view === id ? 'text-teal-700 dark:text-teal-400' : 'text-stone-500'}`}>
-              <span className={`grid h-7 w-12 place-items-center rounded-full transition ${view === id ? 'bg-teal-50 dark:bg-teal-500/15' : ''}`}>
+            <NavLink
+              key={id}
+              to={`${base}/${id}`}
+              viewTransition
+              className={`flex flex-col items-center gap-0.5 py-2.5 text-[11px] font-medium transition ${view === id ? 'text-teal-700 dark:text-teal-400' : 'text-stone-500'}`}
+            >
+              <span
+                className={`grid h-7 w-12 place-items-center rounded-full transition ${view === id ? 'bg-teal-50 dark:bg-teal-500/15' : ''}`}
+              >
                 <Icon className="size-[18px]" />
               </span>
               {label.split(' ')[0]}

@@ -80,7 +80,14 @@ export function TrendChart({
           className="overflow-visible select-none"
           onPointerMove={onMove}
           onPointerLeave={() => setHover(null)}
-          onClick={() => h && onOpen?.({ docId: h.docId, page: h.page, quote: `${series.test}   ${fmt(h.value)}   ${unit}   ${range[0]} - ${range[1]}` })}
+          onClick={() =>
+            h &&
+            onOpen?.({
+              docId: h.docId,
+              page: h.page,
+              quote: `${series.test}   ${fmt(h.value)}   ${unit}   ${range[0]} - ${range[1]}`,
+            })
+          }
           role="img"
           aria-label={`${series.test} trend, ${points.length} readings, latest ${fmt(vals.at(-1)!)} ${unit}`}
         >
@@ -92,25 +99,63 @@ export function TrendChart({
           </defs>
 
           {/* reference range band */}
-          {!compact && <rect x={pad.l} width={iw} y={bandTop} height={Math.max(0, bandBot - bandTop)} className="fill-stone-500/[0.07] dark:fill-stone-300/[0.06]" />}
+          {!compact && (
+            <rect
+              x={pad.l}
+              width={iw}
+              y={bandTop}
+              height={Math.max(0, bandBot - bandTop)}
+              className="fill-stone-500/[0.07] dark:fill-stone-300/[0.06]"
+            />
+          )}
           {!compact && (
             <>
               {[bandTop, bandBot].map((by, i) => (
-                <line key={i} x1={pad.l} x2={pad.l + iw} y1={by} y2={by} strokeDasharray="3 4" className="stroke-stone-300 dark:stroke-stone-600" />
+                <line
+                  key={i}
+                  x1={pad.l}
+                  x2={pad.l + iw}
+                  y1={by}
+                  y2={by}
+                  strokeDasharray="3 4"
+                  className="stroke-stone-300 dark:stroke-stone-600"
+                />
               ))}
-              <text x={pad.l + 6} y={bandTop + 13} className="fill-stone-400 text-[10px] font-medium uppercase tracking-wider dark:fill-stone-500">
+              <text
+                x={pad.l + 6}
+                y={bandTop + 13}
+                className="fill-stone-400 text-[10px] font-medium uppercase tracking-wider dark:fill-stone-500"
+              >
                 Reference range
               </text>
               {ticks.map((t) => (
                 <g key={t}>
-                  <line x1={pad.l} x2={pad.l + iw} y1={y(t)} y2={y(t)} className="stroke-stone-100 dark:stroke-stone-800" />
-                  <text x={pad.l - 10} y={y(t)} dy="0.32em" textAnchor="end" className="fill-stone-400 text-[11px] tabular-nums dark:fill-stone-500">
+                  <line
+                    x1={pad.l}
+                    x2={pad.l + iw}
+                    y1={y(t)}
+                    y2={y(t)}
+                    className="stroke-stone-100 dark:stroke-stone-800"
+                  />
+                  <text
+                    x={pad.l - 10}
+                    y={y(t)}
+                    dy="0.32em"
+                    textAnchor="end"
+                    className="fill-stone-400 text-[11px] tabular-nums dark:fill-stone-500"
+                  >
                     {fmt(t)}
                   </text>
                 </g>
               ))}
               {points.map((p, i) => (
-                <text key={p.date} x={xy[i][0]} y={height - 8} textAnchor="middle" className="fill-stone-400 text-[11px] dark:fill-stone-500">
+                <text
+                  key={p.date}
+                  x={xy[i][0]}
+                  y={height - 8}
+                  textAnchor="middle"
+                  className="fill-stone-400 text-[11px] dark:fill-stone-500"
+                >
                   {fmtDate(p.date, { month: 'short', year: '2-digit' })}
                 </text>
               ))}
@@ -130,7 +175,13 @@ export function TrendChart({
           />
 
           {hover !== null && (
-            <line x1={xy[hover][0]} x2={xy[hover][0]} y1={pad.t} y2={pad.t + ih} className="stroke-stone-300 dark:stroke-stone-600" />
+            <line
+              x1={xy[hover][0]}
+              x2={xy[hover][0]}
+              y1={pad.t}
+              y2={pad.t + ih}
+              className="stroke-stone-300 dark:stroke-stone-600"
+            />
           )}
 
           {xy.map(([a, b], i) =>
@@ -147,7 +198,12 @@ export function TrendChart({
           )}
 
           {!compact && (
-            <text x={xy.at(-1)![0] + 12} y={xy.at(-1)![1]} dy="0.32em" className="fill-stone-700 text-xs font-semibold tabular-nums dark:fill-stone-200">
+            <text
+              x={xy.at(-1)![0] + 12}
+              y={xy.at(-1)![1]}
+              dy="0.32em"
+              className="fill-stone-700 text-xs font-semibold tabular-nums dark:fill-stone-200"
+            >
               {fmt(vals.at(-1)!)} <tspan className="fill-stone-400 font-normal">{unit}</tspan>
             </text>
           )}
@@ -164,7 +220,9 @@ export function TrendChart({
             {fmt(h.value)} <span className="text-xs font-normal text-stone-500">{unit}</span>
           </div>
           <StatusBadge s={status(h.value, range)} />
-          {onOpen && <div className="mt-1.5 text-[11px] text-teal-700 dark:text-teal-300">Click to view source page</div>}
+          {onOpen && (
+            <div className="mt-1.5 text-[11px] text-teal-700 dark:text-teal-300">Click to view source page</div>
+          )}
         </div>
       )}
     </div>
