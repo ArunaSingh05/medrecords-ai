@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, datetime
 from enum import StrEnum
 from pathlib import Path
 
@@ -13,8 +13,23 @@ class ReadMethod(StrEnum):
 
 class DocType(StrEnum):
     LAB_REPORT = "lab_report"
+    IMAGING_REPORT = "imaging_report"
     PRESCRIPTION = "prescription"
+    DISCHARGE_SUMMARY = "discharge_summary"
+    MEDICAL_BILL = "medical_bill"
+    PHARMACY_BILL = "pharmacy_bill"
     UNKNOWN = "unknown"
+
+
+class Classification(BaseModel):
+    """One row per classified document. `model_dump()` gives the columns to save."""
+
+    document_id: str = Field(description="SHA-256 of the file bytes, same as StoredFile")
+    doc_type: DocType
+    confidence: float = Field(ge=0, le=1)
+    reason: str = Field(default="", description="Short reason from the model, for debugging")
+    model: str | None = Field(description="LLM that answered; None if no LLM was called")
+    classified_at: datetime = Field(description="UTC")
 
 
 class StoredFile(BaseModel):
